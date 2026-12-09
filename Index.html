@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Galácticos | Tienda en línea</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#667085;--accent:#5b5cf0;--accent2:#4243d4;--line:#e7eaf2;--green:#16845b;--red:#c0394b;--shadow:0 12px 35px rgba(26,35,70,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:#11172a;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #10172a22}
+.brand{font-weight:900;font-size:1.3rem;letter-spacing:.4px}.brand span{color:#9da0ff}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#e8eaff;text-decoration:none;font-size:.92rem}nav a:hover{color:#b7b8ff}
+button,.button{border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.button:hover{background:var(--accent2)}button.secondary{background:#edf0ff;color:#3435a8}button.danger{background:#fff0f1;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:64px 6% 58px;background:radial-gradient(circle at 80% 15%,#4144a5 0,transparent 34%),linear-gradient(120deg,#171d37,#282d61);color:white;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.eyebrow{color:#b9bcff;text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:bold}.hero h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.06;margin:12px 0}.hero p{color:#d9dcf6;max-width:600px}.hero-art{font-size:7rem;text-align:center;filter:drop-shadow(0 15px 25px #0005)}
+.wrap{width:min(1120px,92%);margin:0 auto}.section{padding:44px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.section h2{font-size:1.8rem;margin:0 0 5px}.muted{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar input,.toolbar select{max-width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.product{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.product img{width:100%;height:190px;object-fit:cover;background:#edf0f7}.product-body{padding:17px;display:flex;flex-direction:column;flex:1}.product h3{margin:0 0 7px}.product p{margin:0 0 13px;color:var(--muted);font-size:.93rem;flex:1}.price{font-size:1.25rem;font-weight:900;color:var(--accent2)}.stock{font-size:.85rem;color:var(--green);margin:5px 0 13px}.stock.out{color:var(--red)}.product-actions{display:flex;gap:8px;flex-wrap:wrap}.product-actions button{flex:1}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:var(--shadow)}.panel h3{margin-top:0}.contact-form,.admin-form{display:grid;gap:12px}.contact-form input,.contact-form textarea,.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:11px;border:1px solid #dce1ec;border-radius:9px;font:inherit}.contact-form textarea,.admin-form textarea{min-height:90px;resize:vertical}.admin-area{display:none}.admin-area.visible{display:block}.admin-form{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form .full{grid-column:1/-1}.admin-list{display:grid;gap:10px;margin-top:18px}.admin-row{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:10px}.admin-row img{width:54px;height:54px;object-fit:cover;border-radius:8px}.admin-row .grow{flex:1}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}footer{padding:28px 5%;background:#11172a;color:#d7dcf4;text-align:center;margin-top:30px}.notice{font-size:.86rem;color:var(--muted)}.pill{display:inline-block;background:#eeefff;color:#4142b7;border-radius:100px;padding:4px 9px;font-size:.78rem;font-weight:bold}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:45px 6%}.hero-art{display:none}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.info-grid{grid-template-columns:1fr}}
+@media(max-width:520px){nav{gap:10px}nav a{font-size:.82rem}.products{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}.admin-form .full{grid-column:auto}.section{padding:32px 0}.product img{height:210px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Los <span>Galácticos</span></div>
+  <nav aria-label="Navegación principal">
+    <a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#nosotros">Nosotros</a><a href="#aportes">Aportes</a><a href="#contacto">Contacto</a>
+  </nav>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="secondary" id="cartButton" onclick="showCart()">Carrito (<span id="cartCount">0</span>)</button>
+    <button id="modeButton" onclick="toggleAdmin()">Modo administrador</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div><div class="eyebrow">Tecnología para tu día a día</div><h1>Tu próximo favorito está aquí.</h1>
+  <p>Descubre consolas, videojuegos, accesorios gamer y tecnología útil, con precios claros y una experiencia de compra sencilla. Explora el catálogo y encuentra lo que necesitas.</p>
+  <a class="button" href="#productos">Explorar productos</a></div>
+  <div class="hero-art" aria-hidden="true">🎮 🎧</div>
+</section>
+
+<section class="section wrap" id="productos">
+  <div class="section-head"><div><span class="pill">CATÁLOGO</span><h2>Productos destacados</h2><div class="muted">Consulta la descripción, el precio y las unidades disponibles.</div></div>
+  <div class="toolbar"><input id="search" placeholder="Buscar producto..." oninput="renderProducts()" aria-label="Buscar producto"><select id="sort" onchange="renderProducts()" aria-label="Ordenar productos"><option value="default">Ordenar por</option><option value="priceAsc">Precio: menor a mayor</option><option value="priceDesc">Precio: mayor a menor</option><option value="name">Nombre A-Z</option></select></div></div>
+  <div id="products" class="products"></div>
+  <p id="emptyMessage" class="muted" hidden>No encontramos productos con esa búsqueda.</p>
+</section>
+
+<section class="section wrap" id="nosotros">
+  <div class="section-head"><div><span class="pill">NUESTRA HISTORIA</span><h2>¿Quiénes somos?</h2></div></div>
+  <div class="info-grid">
+    <article class="panel"><h3>La historia de Los Galácticos</h3><p>Los Galácticos nace con la idea de acercar la tecnología a las personas mediante productos prácticos, accesibles y fáciles de elegir. Nuestro objetivo es ofrecer una atención amable, información transparente y artículos que acompañen el estudio, el trabajo y el entretenimiento.</p></article>
+    <article class="panel"><h3>Información del negocio</h3><p><strong>Nombre:</strong> Los Galácticos</p><p><strong>Actividad:</strong> Venta de consolas, videojuegos, accesorios y artículos tecnológicos.</p><p><strong>Horario:</strong> Lunes a sábado, de 9:00 a. m. a 6:00 p. m.</p><p><strong>Ubicación:</strong> Santo Domingo, República Dominicana.</p><p><strong>Fundadores:</strong></p><ul style="margin:0 0 12px;padding-left:20px"><li>Samuel Gil <span class="pill">#12</span></li><li>Andrés Bello <span class="pill">#17</span></li><li>Jean Carlos Matos <span class="pill">#19</span></li><li>Hansel Mejía <span class="pill">#20</span></li></ul><p class="notice">Los datos son de ejemplo y se pueden personalizar.</p></article>
+  </div>
+</section>
+
+<section class="section wrap" id="aportes">
+  <div class="section-head"><div><span class="pill">TRABAJO EN EQUIPO</span><h2>Aportes de los fundadores</h2><div class="muted">Cada fundador asumió una responsabilidad para crear y organizar la página web de Los Galácticos.</div></div></div>
+  <div class="info-grid">
+    <article class="panel"><h3>Samuel Gil <span class="pill">#12</span></h3><p><strong>Diseño y apariencia web</strong></p><p>Propuso la combinación de colores, la organización visual y el estilo de la página para que la tienda se viera moderna y fuera fácil de usar.</p></article>
+    <article class="panel"><h3>Andrés Bello <span class="pill">#17</span></h3><p><strong>Catálogo de productos</strong></p><p>Organizó los productos de tecnología y videojuegos, sus nombres, descripciones y precios para que los visitantes pudieran encontrar lo que buscan.</p></article>
+    <article class="panel"><h3>Jean Carlos Matos <span class="pill">#19</span></h3><p><strong>Funciones de la tienda</strong></p><p>Colaboró con la idea del carrito de compras, el buscador y las opciones para ordenar los productos, haciendo más sencilla la navegación.</p></article>
+    <article class="panel"><h3>Hansel Mejía <span class="pill">#20</span></h3><p><strong>Contenido y coordinación</strong></p><p>Redactó la información de la tienda, coordinó las secciones principales y revisó que los nombres, las imágenes y los datos se mostraran correctamente.</p></article>
+  </div>
+  <p class="notice">Los aportes se presentan como una distribución propuesta de responsabilidades para el proyecto escolar.</p>
+</section>
+
+<section class="section wrap" id="contacto">
+  <div class="section-head"><div><span class="pill">ESTAMOS PARA AYUDARTE</span><h2>Área de contacto</h2><div class="muted">Envíanos tus preguntas o consulta por un producto.</div></div></div>
+  <div class="info-grid">
+    <div class="panel"><h3>Datos de contacto</h3><p><strong>Correo:</strong> <a href="mailto:losgalacticos@gmail.com">los galacticos@gmail.com</a></p><p><strong>Teléfono:</strong> (809) 555-0100</p><p><strong>Dirección:</strong> Santo Domingo, República Dominicana</p><p class="notice">Reemplaza estos datos por los datos reales de tu negocio antes de publicar la página.</p></div>
+    <form class="panel contact-form" onsubmit="sendContact(event)"><h3>Escríbenos</h3><input id="contactName" required placeholder="Tu nombre"><input id="contactEmail" required type="email" placeholder="Tu correo electrónico"><textarea id="contactMessage" required placeholder="¿En qué podemos ayudarte?"></textarea><button type="submit">Preparar mensaje</button><p class="notice">Este formulario de demostración prepara el mensaje en tu dispositivo; no lo envía a un servidor.</p></form>
+  </div>
+</section>
+
+<section class="section wrap admin-area" id="adminArea">
+  <div class="section-head"><div><span class="pill">PANEL PRIVADO DE DEMOSTRACIÓN</span><h2>Administrar productos</h2><div class="muted">Agrega productos, cambia sus datos o elimínalos del catálogo.</div></div><button class="secondary" onclick="resetForm()">Nuevo producto</button></div>
+  <div class="panel">
+    <form class="admin-form" id="productForm" onsubmit="saveProduct(event)">
+      <input id="editId" type="hidden">
+      <label>Nombre del producto<input id="pName" required maxlength="70" placeholder="Ej. Audífonos inalámbricos"></label>
+      <label>Precio (RD$)<input id="pPrice" required type="number" min="0" step="0.01" placeholder="Ej. 1250"></label>
+      <label>Cantidad disponible<input id="pStock" required type="number" min="0" step="1" placeholder="Ej. 12"></label>
+      <label>Categoría<input id="pCategory" maxlength="40" placeholder="Ej. Accesorios"></label>
+      <label class="full">Descripción<textarea id="pDescription" required maxlength="400" placeholder="Describe las características del producto"></textarea></label>
+      <label class="full">Imagen del producto<input id="pImage" type="file" accept="image/*"><span class="notice">Puedes seleccionar una imagen de tu dispositivo. Para evitar archivos enormes, usa imágenes pequeñas.</span></label>
+      <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit">Guardar producto</button><button type="button" class="secondary" onclick="resetForm()">Limpiar formulario</button></div>
+    </form>
+    <h3 style="margin-top:28px">Productos registrados</h3><div id="adminList" class="admin-list"></div>
+  </div>
+  <p class="notice">Importante: este panel es una demostración escolar. La clave de acceso y los datos guardados en este archivo no ofrecen seguridad real para un negocio publicado en internet.</p>
+</section>
+</main>
+
+<footer>© <span id="year"></span> Los Galácticos · Tecnología útil, compra sencilla.</footer>
+
+<div id="cartDialog" style="display:none;position:fixed;inset:0;background:#0b1025a8;z-index:10;padding:20px;overflow:auto">
+  <div class="panel" style="max-width:560px;margin:7vh auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0">Tu carrito</h2><button class="danger" onclick="closeCart()">Cerrar</button></div>
+    <div id="cartItems" style="margin-top:16px"></div><h3 id="cartTotal">Total: RD$0.00</h3>
+    <button onclick="checkout()">Finalizar pedido de demostración</button><p class="notice">La compra no se procesa ni se cobra dinero en esta versión.</p>
+  </div>
+</div>
+
+<script>
+const KEY='los_galacticos_products_v6';
+const CARTKEY='los_galacticos_cart_v1';
+const placeholder='https://placehold.co/640x420/e9ecf7/3435a8?text=Los Galácticos';
+const initialProducts=[
+ {id:'p1',name:'Audífonos inalámbricos',price:1250,stock:14,category:'Audio',description:'Audífonos cómodos para escuchar música, estudiar y atender llamadas.',image:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80'},
+ {id:'p2',name:'Teclado compacto',price:1850,stock:8,category:'Accesorios',description:'Teclado práctico para estudiar, trabajar y jugar desde tu computadora.',image:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80'},
+ {id:'p3',name:'Reloj inteligente',price:2450,stock:6,category:'Wearables',description:'Consulta notificaciones y registra tu actividad diaria con facilidad.',image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80'},
+ {id:'g1',name:'PlayStation 5 (consola)',price:38500,stock:5,category:'Consolas',description:'Consola de nueva generación con carga ultrarrápida y gráficos en 4K. Incluye un control inalámbrico.',image:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=85'},
+ {id:'g2',name:'Xbox Series S',price:21900,stock:6,category:'Consolas',description:'Consola compacta y potente, ideal para jugar en digital con acceso a cientos de títulos.',image:'https://i5.walmartimages.com/seo/Microsoft-Xbox-Series-S_bbbce3d2-0a32-4e4b-b105-693901fdac5b.309ac436678913c715f5b5096f09369a.jpeg'},
+ {id:'g3',name:'Nintendo Switch',price:19500,stock:7,category:'Consolas',description:'Consola híbrida para jugar en casa o en cualquier lugar, perfecta para jugar en familia o con amigos.',image:'https://www.jbhifi.co.nz/cdn/shop/files/417971-Product-0-I-638917019568719214_1024x1024.jpg'},
+ {id:'g4',name:'Control inalámbrico para PS5',price:4200,stock:15,category:'Accesorios gamer',description:'Control ergonómico con gatillos adaptativos y vibración háptica para sentir cada partida.',image:'https://gamescorner.bh/cdn/shop/products/geeceegames-com-ps5-dualsense-white-wireless-controller-29565316694064.jpg?v=1662676038&width=1946'},
+ {id:'g5',name:'EA Sports FC 25 (físico)',price:3200,stock:10,category:'Juegos físicos',description:'Juego de fútbol en disco físico para PlayStation. Arma tu equipo y compite en línea.',image:'https://i5.walmartimages.com/seo/EA-Sports-FC-25-PlayStation-5-Physical_53cd7a88-728a-4db0-be0f-678bad2cb725.9e436d6a6c9e21c7dfe615bfe3f0d900.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768'},
+ {id:'g6',name:'Spider-Man 2 (físico)',price:3400,stock:8,category:'Juegos físicos',description:'Aventura de acción en mundo abierto en disco físico para PS5. Ideal para coleccionar.',image:'https://www.lavatech.com.au/cdn/shop/files/654147-Product-0-I-638254918808087219_46055032-784f-46f7-b3f3-a1664dfb5cf4.webp?v=1700264188'},
+ {id:'g7',name:'Tarjeta digital PlayStation Store $25',price:1800,stock:30,category:'Juegos virtuales',description:'Código digital para recargar tu cuenta y descargar juegos al instante, sin esperar envíos.',image:'https://cdn.pacifiko.com/image/cache/catalog/p/MTU1MDUxMD-1000x1000.jpg'},
+ {id:'g8',name:'Juego digital (código de descarga)',price:2600,stock:20,category:'Juegos virtuales',description:'Código de descarga digital para juegos populares. Recibes el código y lo canjeas en tu consola.',image:'https://mobilecontent.costco.com/live/resource/img/static-ca-tiles/gaming-gift-cards-c.png'}
+];
+// Fix intentionally plain demo images if a remote image is unavailable.
+let products=loadProducts();
+let cart=loadCart();
+function loadProducts(){try{const x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x))return x}catch(e){}return initialProducts.map(p=>({...p,image:p.image.includes('是')?placeholder:p.image}))}
+function loadCart(){try{const x=JSON.parse(localStorage.getItem(CARTKEY));return Array.isArray(x)?x:[]}catch(e){return []}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(products));localStorage.setItem(CARTKEY,JSON.stringify(cart))}catch(e){alert('No se pudo guardar. La imagen puede ser demasiado grande; intenta con una imagen más pequeña.')} }
+function money(n){return new Intl.NumberFormat('es-DO',{style:'currency',currency:'DOP',maximumFractionDigits:2}).format(Number(n)||0)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderProducts(){
+ const q=(document.getElementById('search').value||'').toLowerCase();
+ let list=products.filter(p=>(p.name+' '+p.description+' '+(p.category||'')).toLowerCase().includes(q));
+ const sort=document.getElementById('sort').value;
+ if(sort==='priceAsc')list.sort((a,b)=>a.price-b.price);if(sort==='priceDesc')list.sort((a,b)=>b.price-a.price);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ const root=document.getElementById('products');root.innerHTML='';
+ document.getElementById('emptyMessage').hidden=list.length>0;
+ list.forEach(p=>{
+  const card=document.createElement('article');card.className='product';
+  const img=document.createElement('img');img.src=p.image||placeholder;img.alt=p.name;if(p.fallback){img.style.objectFit='contain';img.style.background='#fff'}img.onerror=()=>{img.onerror=null;img.style.objectFit='';img.style.background='';img.src=p.fallback||placeholder};
+  const body=document.createElement('div');body.className='product-body';
+  body.innerHTML=`<div class="muted" style="font-size:.8rem">${safe(p.category||'General')}</div><h3>${safe(p.name)}</h3><p>${safe(p.description)}</p><div class="price">${money(p.price)}</div><div class="stock ${p.stock<1?'out':''}">${p.stock>0?'Disponibles: '+p.stock+' unidades':'Agotado'}</div><div class="product-actions"><button ${p.stock<1?'disabled':''} onclick="addToCart('${p.id}')">Agregar al carrito</button></div>`;
+  card.append(img,body);root.append(card);
+ });
+ document.getElementById('cartCount').textContent=cart.reduce((n,c)=>n+c.qty,0);
+ renderAdminList();
+}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p||p.stock<1)return;const line=cart.find(x=>x.id===id);if(line){if(line.qty>=p.stock){alert('No hay más unidades disponibles.');return}line.qty++}else cart.push({id,qty:1});persist();renderProducts()}
+function showCart(){renderCart();document.getElementById('cartDialog').style.display='block'}
+function closeCart(){document.getElementById('cartDialog').style.display='none'}
+function renderCart(){
+ const root=document.getElementById('cartItems');root.innerHTML='';let total=0;
+ cart=cart.filter(c=>products.some(p=>p.id===c.id));
+ cart.forEach(c=>{const p=products.find(x=>x.id===c.id);if(!p)return;const subtotal=p.price*c.qty;total+=subtotal;const row=document.createElement('div');row.className='cart-line';row.innerHTML=`<div><strong>${safe(p.name)}</strong><div class="muted">${money(p.price)} × ${c.qty}</div></div><div style="text-align:right"><strong>${money(subtotal)}</strong><div><button class="secondary" onclick="changeQty('${p.id}',-1)">−</button> <button class="secondary" onclick="changeQty('${p.id}',1)">+</button> <button class="danger" onclick="removeCart('${p.id}')">Quitar</button></div></div>`;root.append(row)});
+ document.getElementById('cartTotal').textContent='Total: '+money(total);document.getElementById('cartCount').textContent=cart.reduce((n,c)=>n+c.qty,0);persist()
+}
+function changeQty(id,delta){const c=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);if(!c||!p)return;if(delta>0&&c.qty>=p.stock){alert('No hay más unidades disponibles.');return}c.qty+=delta;if(c.qty<=0)cart=cart.filter(x=>x.id!==id);persist();renderCart()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();renderCart()}
+function checkout(){if(!cart.length){alert('Tu carrito está vacío.');return}const lines=cart.map(c=>{const p=products.find(x=>x.id===c.id);return `${p.name} x ${c.qty} = ${money(p.price*c.qty)}`});const total=cart.reduce((n,c)=>n+products.find(p=>p.id===c.id).price*c.qty,0);alert('Pedido de demostración:\\n\\n'+lines.join('\\n')+'\\n\\nTotal: '+money(total)+'\\n\\nNo se realizó ningún pago.');closeCart()}
+function toggleAdmin(){
+ const area=document.getElementById('adminArea');
+ if(area.classList.contains('visible')){area.classList.remove('visible');document.getElementById('modeButton').textContent='Modo administrador';return}
+ const pass=prompt('Introduce la clave de demostración del administrador:');
+ if(pass==='1234'){area.classList.add('visible');document.getElementById('modeButton').textContent='Salir de administrador';area.scrollIntoView({behavior:'smooth'});renderAdminList()}
+ else if(pass!==null)alert('Clave incorrecta. La clave de demostración es 1234.');
+}
+function resetForm(){document.getElementById('productForm').reset();document.getElementById('editId').value=''}
+async function saveProduct(event){
+ event.preventDefault();
+ const id=document.getElementById('editId').value||'p'+Date.now();
+ const old=products.find(p=>p.id===id);
+ const file=document.getElementById('pImage').files[0];
+ let image=old?.image||placeholder;
+ if(file){if(!file.type.startsWith('image/')){alert('Selecciona un archivo de imagen.');return}if(file.size>1200000){alert('La imagen debe pesar menos de 1.2 MB.');return}image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+ const item={id,name:document.getElementById('pName').value.trim(),price:Number(document.getElementById('pPrice').value),stock:Number(document.getElementById('pStock').value),category:document.getElementById('pCategory').value.trim()||'General',description:document.getElementById('pDescription').value.trim(),image};
+ if(!item.name||item.price<0||item.stock<0||!Number.isFinite(item.price)||!Number.isInteger(item.stock)){alert('Revisa el nombre, el precio y la cantidad.');return}
+ if(old)products=products.map(p=>p.id===id?item:p);else products.unshift(item);
+ persist();resetForm();renderProducts();alert('Producto guardado correctamente.')
+}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('editId').value=p.id;document.getElementById('pName').value=p.name;document.getElementById('pPrice').value=p.price;document.getElementById('pStock').value=p.stock;document.getElementById('pCategory').value=p.category||'';document.getElementById('pDescription').value=p.description;document.getElementById('pImage').value='';document.getElementById('productForm').scrollIntoView({behavior:'smooth'})}
+function deleteProduct(id){const p=products.find(x=>x.id===id);if(!p)return;if(!confirm('¿Eliminar "'+p.name+'"?'))return;products=products.filter(x=>x.id!==id);cart=cart.filter(x=>x.id!==id);persist();renderProducts()}
+function renderAdminList(){const root=document.getElementById('adminList');if(!root)return;root.innerHTML='';if(!products.length){root.textContent='No hay productos registrados.';return}products.forEach(p=>{const row=document.createElement('div');row.className='admin-row';const img=document.createElement('img');img.src=p.image||placeholder;img.alt='';img.onerror=()=>{img.onerror=null;img.src=p.fallback||placeholder};const content=document.createElement('div');content.className='grow';content.innerHTML=`<strong>${safe(p.name)}</strong><div class="muted">${money(p.price)} · ${p.stock} unidades</div>`;const edit=document.createElement('button');edit.className='secondary';edit.textContent='Editar';edit.onclick=()=>editProduct(p.id);const del=document.createElement('button');del.className='danger';del.textContent='Eliminar';del.onclick=()=>deleteProduct(p.id);row.append(img,content,edit,del);root.append(row)})}
+function sendContact(e){e.preventDefault();const name=document.getElementById('contactName').value;const email=document.getElementById('contactEmail').value;const message=document.getElementById('contactMessage').value;const text=`Nombre: ${name}\nCorreo: ${email}\nMensaje: ${message}`;const w=window.open('','_blank');if(w){w.document.write('<title>Mensaje preparado</title><pre style="white-space:pre-wrap;font:16px Arial;padding:20px">'+safe(text)+'</pre><p>Este mensaje no se ha enviado. Copia el texto y envíalo al negocio.</p>')}else alert(text+'\n\nCopia este mensaje para enviarlo.')}
+document.getElementById('year').textContent=new Date().getFullYear();
+renderProducts();
+</script>
+</body>
+</html>
